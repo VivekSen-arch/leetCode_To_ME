@@ -5,7 +5,6 @@ class Solution:
         if n > m:
             return False
 
-        # Match prefix of s in t
         left = [-1] * (n + 1)
         j = 0
 
@@ -14,11 +13,9 @@ class Solution:
                 j += 1
                 left[j] = i
 
-        # Already a subsequence
         if j == n:
             return True
 
-        # Match suffix of s in t
         right = [-1] * (n + 1)
         j = n - 1
 
@@ -27,7 +24,6 @@ class Solution:
                 right[j] = i
                 j -= 1
 
-        # Check if one character can be replaced
         for k in range(n):
             if k > 0 and left[k] == -1:
                 continue
@@ -38,8 +34,6 @@ class Solution:
             l = -1 if k == 0 else left[k]
             r = m if k == n - 1 else right[k + 1]
 
-            # At least one character of t must remain
-            # available for the replacement.
             if r - l > 1:
                 return True
 
