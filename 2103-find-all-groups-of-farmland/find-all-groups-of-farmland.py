@@ -16,7 +16,6 @@ class Solution:
 
                     result.append([i, j, r2, c2])
 
-                    # Mark entire group as visited
                     for r in range(i, r2 + 1):
                         for c in range(j, c2 + 1):
                             land[r][c] = 0
